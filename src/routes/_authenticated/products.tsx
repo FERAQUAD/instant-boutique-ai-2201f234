@@ -53,7 +53,7 @@ function ProductsPage() {
     if (search.new === "1") {
       setEditing(null);
       setOpen(true);
-      navigate({ to: "/products", search: {}, replace: true });
+      navigate({ to: "/products", search: { new: undefined }, replace: true });
     }
   }, [search.new]);
 
