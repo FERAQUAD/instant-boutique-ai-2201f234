@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -74,6 +75,7 @@ export type Database = {
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email: string
@@ -123,6 +125,7 @@ export type Database = {
           status: Database["public"]["Enums"]["platform_payment_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -165,6 +168,7 @@ export type Database = {
           updated_at: string
           weight_grams: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           colors?: string[]
@@ -230,11 +234,12 @@ export type Database = {
           store_name: string
           store_slug: string
           subdomain: string | null
-          theme_settings: Json
+          theme_settings: NonNullable<Json>
           twitter_url: string | null
           updated_at: string
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           contact_phone?: string | null
@@ -251,7 +256,7 @@ export type Database = {
           store_name: string
           store_slug: string
           subdomain?: string | null
-          theme_settings?: Json
+          theme_settings?: NonNullable<Json>
           twitter_url?: string | null
           updated_at?: string
           whatsapp_number?: string | null
@@ -272,7 +277,7 @@ export type Database = {
           store_name?: string
           store_slug?: string
           subdomain?: string | null
-          theme_settings?: Json
+          theme_settings?: NonNullable<Json>
           twitter_url?: string | null
           updated_at?: string
           whatsapp_number?: string | null
